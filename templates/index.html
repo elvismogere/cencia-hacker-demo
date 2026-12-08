@@ -3,137 +3,90 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cencia AI | Telemetry Intelligence</title>
-    <!-- Tailwind CSS -->
+    <title>Cencia AI | Threat Intelligence</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Chart.js -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@400;700&display=swap');
-        
-        body { font-family: 'Inter', sans-serif; background-color: #0a0a0a; }
+        body { font-family: 'Inter', sans-serif; background-color: #050505; }
         .mono { font-family: 'JetBrains Mono', monospace; }
-        
-        /* Hacker Theme Colors */
         .neon-red { color: #ff0033; }
         .neon-green { color: #39ff14; }
         .border-neon-red { border-color: #ff0033; }
         .border-neon-green { border-color: #39ff14; }
         .bg-panel { background-color: #111111; }
+        .attack-btn { transition: all 0.2s; }
+        .attack-btn:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(255, 0, 51, 0.2); }
     </style>
 </head>
 <body class="text-white min-h-screen flex flex-col">
 
-    <!-- Top Navigation -->
-    <nav class="border-b border-gray-800 bg-[#050505] px-6 py-4 flex justify-between items-center sticky top-0 z-50">
+    <nav class="border-b border-gray-800 bg-[#0a0a0a] px-6 py-4 flex justify-between items-center sticky top-0 z-50">
         <div class="flex items-center gap-3">
             <div class="w-3 h-3 bg-red-600 rounded-full animate-pulse"></div>
             <h1 class="text-xl font-extrabold tracking-widest">CENCIA<span class="neon-red">.AI</span></h1>
         </div>
         <div class="flex gap-6 text-sm mono text-gray-400">
             <span class="text-white border-b-2 border-red-600 pb-1">Dashboard</span>
-            <span>Alerts</span>
+            <span>Red Team</span>
             <span>Integrity</span>
-            <span>Reports</span>
         </div>
-        <div class="mono text-xs text-gray-400 flex items-center gap-2">
+        <div class="mono text-xs text-gray-400">
             SYS STATUS: <span class="neon-green font-bold">ONLINE</span>
         </div>
     </nav>
 
     <div class="flex flex-1 overflow-hidden">
-        
-        <!-- Sidebar -->
         <aside class="w-64 bg-[#0a0a0a] border-r border-gray-800 p-6 hidden md:block">
-            <div class="space-y-6">
-                <div>
-                    <div class="text-xs text-gray-500 mono mb-2">ACTIVE SITES</div>
-                    <div class="space-y-1 text-sm">
-                        <div class="px-3 py-2 bg-gray-900 border-l-2 border-red-600 text-white rounded-r cursor-pointer">Naivasha Solar</div>
-                        <div class="px-3 py-2 text-gray-400 hover:text-white cursor-pointer">Kibwezi Grid</div>
-                        <div class="px-3 py-2 text-gray-400 hover:text-white cursor-pointer">Thika C&I</div>
-                    </div>
-                </div>
-                <div class="pt-6 border-t border-gray-800">
-                    <div class="text-xs text-gray-500 mono mb-2">SYSTEM HEALTH</div>
-                    <div class="text-sm text-gray-300 flex justify-between mb-1"><span>API Latency</span> <span class="mono neon-green">12ms</span></div>
-                    <div class="text-sm text-gray-300 flex justify-between mb-1"><span>Physics Engine</span> <span class="mono neon-green">ACTIVE</span></div>
-                </div>
+            <div class="text-xs text-gray-500 mono mb-4">FLEET NODES</div>
+            <div class="space-y-1 text-sm">
+                <div class="px-3 py-2 bg-gray-900 border-l-2 border-red-600 text-white rounded-r">Naivasha Solar</div>
+                <div class="px-3 py-2 text-gray-400">Kibwezi Grid</div>
+                <div class="px-3 py-2 text-gray-400">Thika C&I</div>
             </div>
         </aside>
 
-        <!-- Main Content -->
         <main class="flex-1 p-8 overflow-y-auto">
-            
-            <!-- Header -->
-            <div class="mb-8">
-                <h2 class="text-2xl font-bold mb-1">Fleet Telemetry Overview</h2>
-                <p class="text-gray-400 text-sm">Live generation data cross-referenced with meteorological physics.</p>
-            </div>
-
-            <!-- KPI Cards -->
-            <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
-                <div class="bg-panel border border-gray-800 rounded-lg p-5">
-                    <div class="text-xs text-gray-500 mono mb-1">CAPACITY MONITORED</div>
-                    <div class="text-3xl font-bold">1.95 <span class="text-lg text-gray-500 font-normal">MW</span></div>
+            <div class="flex justify-between items-end mb-8">
+                <div>
+                    <h2 class="text-2xl font-bold mb-1">Telemetry & Threat Overview</h2>
+                    <p class="text-gray-400 text-sm">Live generation data cross-referenced with meteorological physics.</p>
                 </div>
-                <div class="bg-panel border border-gray-800 rounded-lg p-5">
-                    <div class="text-xs text-gray-500 mono mb-1">TELEMETRY VERIFIED</div>
-                    <div class="text-3xl font-bold neon-green">100%</div>
-                </div>
-                <div class="bg-panel border border-gray-800 rounded-lg p-5">
-                    <div class="text-xs text-gray-500 mono mb-1">ACTIVE ALERTS</div>
-                    <div class="text-3xl font-bold" id="alertCount">0</div>
-                </div>
-                <div class="bg-panel border border-gray-800 rounded-lg p-5">
-                    <div class="text-xs text-gray-500 mono mb-1">MEAN TIME TO DETECT</div>
-                    <div class="text-3xl font-bold">&lt;15 <span class="text-lg text-gray-500 font-normal">mins</span></div>
+                <div class="text-right">
+                    <div class="text-xs text-gray-500 mono">ACTIVE THREATS</div>
+                    <div class="text-3xl font-bold neon-red" id="alertCount">0</div>
                 </div>
             </div>
 
-            <!-- Chart & Verifier Grid -->
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
-                
-                <!-- Chart Area -->
                 <div class="lg:col-span-2 bg-panel border border-gray-800 rounded-lg p-6">
                     <h3 class="text-lg font-bold mb-4">Reported vs. Verified Generation</h3>
-                    <canvas id="energyChart" height="100"></canvas>
+                    <canvas id="energyChart" height="120"></canvas>
                 </div>
 
-                <!-- Verification Panel -->
-                <div class="bg-panel border border-gray-800 rounded-lg p-6 relative overflow-hidden" id="verifierPanel">
+                <!-- RED TEAM ATTACK PANEL -->
+                <div class="bg-panel border border-gray-800 rounded-lg p-6 relative">
                     <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-red-600 to-transparent"></div>
-                    <h3 class="text-lg font-bold mb-4">Live Telemetry Verifier</h3>
-                    <p class="text-xs text-gray-400 mb-4">Simulate a spoofed reading to test the AI physics engine.</p>
+                    <h3 class="text-lg font-bold mb-2">Red Team Attack Panel</h3>
+                    <p class="text-xs text-gray-400 mb-4">Launch simulated attacks. Cencia AI will instantly detect and flag the breach.</p>
                     
-                    <div class="space-y-4">
-                        <div>
-                            <label class="block text-xs text-gray-500 mono mb-1">REPORTED POWER (kW)</label>
-                            <input type="number" id="powerOutput" value="1500" class="w-full bg-black border border-gray-700 rounded p-2 mono text-sm focus:border-red-600 outline-none text-white">
-                        </div>
-                        <div>
-                            <label class="block text-xs text-gray-500 mono mb-1">TIME OF DAY (24H)</label>
-                            <input type="time" id="timeOfDay" value="02:00" class="w-full bg-black border border-gray-700 rounded p-2 mono text-sm focus:border-red-600 outline-none text-white">
-                        </div>
-                        <div>
-                            <label class="block text-xs text-gray-500 mono mb-1">WEATHER CONDITION</label>
-                            <select id="weather" class="w-full bg-black border border-gray-700 rounded p-2 mono text-sm focus:border-red-600 outline-none text-white">
-                                <option value="Clear">Clear Sky</option>
-                                <option value="Cloudy">Cloudy</option>
-                                <option value="Heavy Storm">Heavy Storm</option>
-                            </select>
-                        </div>
-                        <button onclick="runVerification()" id="verifyBtn" class="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-3 rounded transition-colors text-sm mt-2">
-                            RUN VERIFICATION
+                    <div class="space-y-3">
+                        <button onclick="launchAttack('night')" class="attack-btn w-full bg-red-900/30 border border-red-600 text-red-500 py-2 rounded mono text-xs font-bold">
+                            ⚡ Spoof Night Generation
+                        </button>
+                        <button onclick="launchAttack('storm')" class="attack-btn w-full bg-red-900/30 border border-red-600 text-red-500 py-2 rounded mono text-xs font-bold">
+                            🌪️ Inflate Output During Storm
+                        </button>
+                        <button onclick="launchAttack('normal')" class="attack-btn w-full bg-green-900/30 border border-green-600 text-green-500 py-2 rounded mono text-xs font-bold">
+                            ✅ Inject Normal Telemetry
                         </button>
                     </div>
 
-                    <!-- Result Output -->
                     <div id="resultContainer" class="mt-6 hidden border-t border-gray-800 pt-4">
                         <div id="statusBox" class="text-center p-3 rounded font-bold mono text-sm mb-4"></div>
-                        <div class="text-xs text-gray-400 mono mb-1">AI EXPLANATION:</div>
-                        <div id="resExplain" class="text-sm mb-4 leading-relaxed"></div>
-                        <div class="text-xs text-gray-400 mono mb-1">IMMUTABLE CRYPTOGRAPHIC HASH (SHA-256):</div>
+                        <div class="text-xs text-gray-400 mono mb-1">AI ANALYSIS:</div>
+                        <div id="resExplain" class="text-xs mb-4 leading-relaxed text-gray-300"></div>
+                        <div class="text-xs text-gray-400 mono mb-1">SHA-256 CRYPTO HASH:</div>
                         <div id="resHash" class="text-xs mono break-all text-gray-500 bg-black p-2 rounded border border-gray-800"></div>
                     </div>
                 </div>
@@ -142,32 +95,19 @@
     </div>
 
     <script>
-        // Initialize Chart.js
         const ctx = document.getElementById('energyChart').getContext('2d');
         const energyChart = new Chart(ctx, {
             type: 'bar',
             data: {
                 labels: ['Naivasha', 'Kibwezi', 'Thika'],
                 datasets: [
-                    {
-                        label: 'Reported Output (kW)',
-                        data: [1500, 800, 600],
-                        backgroundColor: '#ff0033',
-                        borderRadius: 4
-                    },
-                    {
-                        label: 'Verified Output (kW)',
-                        data: [1500, 800, 600],
-                        backgroundColor: '#39ff14',
-                        borderRadius: 4
-                    }
+                    { label: 'Reported (kW)', data: [1500, 800, 600], backgroundColor: '#ff0033', borderRadius: 4 },
+                    { label: 'Verified (kW)', data: [1500, 800, 600], backgroundColor: '#39ff14', borderRadius: 4 }
                 ]
             },
             options: {
                 responsive: true,
-                plugins: {
-                    legend: { labels: { color: '#888', font: { family: 'JetBrains Mono' } } }
-                },
+                plugins: { legend: { labels: { color: '#888', font: { family: 'JetBrains Mono' } } } },
                 scales: {
                     y: { grid: { color: '#222' }, ticks: { color: '#888' } },
                     x: { grid: { display: false }, ticks: { color: '#888' } }
@@ -175,21 +115,22 @@
             }
         });
 
-        async function runVerification() {
-            const btn = document.getElementById('verifyBtn');
+        async function launchAttack(type) {
             const container = document.getElementById('resultContainer');
             const statusBox = document.getElementById('statusBox');
+            const btn = event.target;
             
             btn.innerText = "ANALYZING...";
             btn.disabled = true;
-            btn.classList.replace('bg-red-600', 'bg-gray-600');
 
-            const payload = {
-                site_name: "Naivasha Solar Farm",
-                power_output: document.getElementById('powerOutput').value,
-                time_of_day: document.getElementById('timeOfDay').value,
-                weather: document.getElementById('weather').value
-            };
+            let payload = {};
+            if (type === 'night') {
+                payload = { site_name: "Naivasha Solar Farm", power_output: 1500, time_of_day: "02:00", weather: "Clear" };
+            } else if (type === 'storm') {
+                payload = { site_name: "Kibwezi Grid", power_output: 5000, time_of_day: "12:00", weather: "Heavy Storm" };
+            } else {
+                payload = { site_name: "Thika C&I", power_output: 400, time_of_day: "12:00", weather: "Clear" };
+            }
 
             try {
                 const response = await fetch('/verify', {
@@ -203,12 +144,14 @@
                 document.getElementById('resExplain').innerText = data.explanation;
                 document.getElementById('resHash').innerText = data.hash;
 
-                if (data.status === "FRAUD DETECTED" || data.status === "ERROR") {
+                if (data.status === "FRAUD DETECTED") {
                     statusBox.className = "text-center p-3 rounded font-bold mono text-sm mb-4 bg-red-900/30 border border-red-600 neon-red";
                     statusBox.innerText = "🚨 " + data.status;
                     
-                    // Update chart to show discrepancy
-                    energyChart.data.datasets[1].data[0] = 0; // Verified is 0
+                    // Make the verified bar drop to 0 to simulate the AI catching the lie
+                    if (type === 'night') { energyChart.data.datasets[1].data[0] = 0; }
+                    if (type === 'storm') { energyChart.data.datasets[1].data[1] = 0; }
+                    
                     energyChart.update();
                     document.getElementById('alertCount').innerText = "1";
                     document.getElementById('alertCount').classList.add('neon-red');
@@ -216,7 +159,8 @@
                     statusBox.className = "text-center p-3 rounded font-bold mono text-sm mb-4 bg-green-900/30 border border-green-600 neon-green";
                     statusBox.innerText = "✅ " + data.status;
                     
-                    energyChart.data.datasets[1].data[0] = parseInt(payload.power_output);
+                    // Reset chart to normal
+                    energyChart.data.datasets[1].data = [1500, 800, 600];
                     energyChart.update();
                     document.getElementById('alertCount').innerText = "0";
                     document.getElementById('alertCount').classList.remove('neon-red');
@@ -225,9 +169,12 @@
             } catch (error) {
                 alert("Failed to connect to Cencia API.");
             } finally {
-                btn.innerText = "RUN VERIFICATION";
+                btn.innerText = btn.getAttribute('data-original-text') || "LAUNCH ATTACK";
+                // Restore button text based on type
+                if (type === 'night') btn.innerText = "⚡ Spoof Night Generation";
+                if (type === 'storm') btn.innerText = "🌪️ Inflate Output During Storm";
+                if (type === 'normal') btn.innerText = "✅ Inject Normal Telemetry";
                 btn.disabled = false;
-                btn.classList.replace('bg-gray-600', 'bg-red-600');
             }
         }
     </script>
