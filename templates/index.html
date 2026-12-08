@@ -1,182 +1,191 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cencia AI | Telemetry Verification</title>
+    <title>Cencia AI | Telemetry Intelligence</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@400;700&display=swap');
-
-        :root {
-            --bg: #050505;
-            --panel: #111111;
-            --red: #ff0033;
-            --green: #39ff14;
-            --text: #ffffff;
-            --muted: #888888;
-        }
-
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: var(--bg);
-            color: var(--text);
-            margin: 0;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            min-height: 100vh;
-        }
-
-        header {
-            width: 100%;
-            padding: 20px 40px;
-            border-bottom: 1px solid #222;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            box-sizing: border-box;
-        }
-
-        h1 { margin: 0; font-size: 1.5rem; font-weight: 800; letter-spacing: 1px; }
-        h1 span { color: var(--red); }
-
-        .container {
-            width: 100%;
-            max-width: 900px;
-            margin-top: 50px;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 20px;
-            padding: 20px;
-            box-sizing: border-box;
-        }
-
-        .panel {
-            background: var(--panel);
-            border: 1px solid #222;
-            border-radius: 12px;
-            padding: 24px;
-        }
-
-        .panel h2 { margin-top: 0; font-size: 1.2rem; color: var(--muted); font-weight: 600; }
         
-        label { display: block; font-size: 0.8rem; color: var(--muted); margin-bottom: 8px; margin-top: 16px; font-family: 'JetBrains Mono', monospace; }
+        body { font-family: 'Inter', sans-serif; background-color: #0a0a0a; }
+        .mono { font-family: 'JetBrains Mono', monospace; }
         
-        input, select {
-            width: 100%;
-            padding: 12px;
-            background: #000;
-            border: 1px solid #333;
-            color: var(--green);
-            font-family: 'JetBrains Mono', monospace;
-            border-radius: 6px;
-            box-sizing: border-box;
-            outline: none;
-        }
-        input:focus, select:focus { border-color: var(--red); }
-
-        button {
-            width: 100%;
-            padding: 16px;
-            margin-top: 24px;
-            background: var(--red);
-            color: white;
-            border: none;
-            font-size: 1rem;
-            font-weight: 800;
-            border-radius: 6px;
-            cursor: pointer;
-            transition: 0.3s;
-            font-family: 'Inter', sans-serif;
-            letter-spacing: 1px;
-        }
-        button:hover { background: #cc0022; box-shadow: 0 0 15px rgba(255, 0, 51, 0.4); }
-
-        .result-panel { display: none; }
-        
-        .status-box {
-            text-align: center;
-            padding: 20px;
-            border-radius: 8px;
-            font-family: 'JetBrains Mono', monospace;
-            font-weight: bold;
-            font-size: 1.5rem;
-            margin-bottom: 20px;
-        }
-        .status-verified { background: rgba(57, 255, 20, 0.1); border: 1px solid var(--green); color: var(--green); box-shadow: 0 0 20px rgba(57,255,20,0.2); }
-        .status-fraud { background: rgba(255, 0, 51, 0.1); border: 1px solid var(--red); color: var(--red); box-shadow: 0 0 20px rgba(255,0,51,0.2); }
-
-        .data-row { display: flex; justify-content: space-between; margin-bottom: 10px; font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; border-bottom: 1px solid #222; padding-bottom: 8px;}
-        .data-label { color: var(--muted); }
-        .data-value { color: var(--text); text-align: right; word-break: break-all; max-width: 60%; }
-
+        /* Hacker Theme Colors */
+        .neon-red { color: #ff0033; }
+        .neon-green { color: #39ff14; }
+        .border-neon-red { border-color: #ff0033; }
+        .border-neon-green { border-color: #39ff14; }
+        .bg-panel { background-color: #111111; }
     </style>
 </head>
-<body>
+<body class="text-white min-h-screen flex flex-col">
 
-    <header>
-        <h1>CENCIA<span>.</span>AI</h1>
-        <div style="font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; color: var(--muted);">
-            SYSTEM: <span style="color: var(--green);">ONLINE</span>
+    <!-- Top Navigation -->
+    <nav class="border-b border-gray-800 bg-[#050505] px-6 py-4 flex justify-between items-center sticky top-0 z-50">
+        <div class="flex items-center gap-3">
+            <div class="w-3 h-3 bg-red-600 rounded-full animate-pulse"></div>
+            <h1 class="text-xl font-extrabold tracking-widest">CENCIA<span class="neon-red">.AI</span></h1>
         </div>
-    </header>
-
-    <div class="container">
-        <!-- Input Panel -->
-        <div class="panel">
-            <h2>Telemetry Input</h2>
-            <p style="font-size: 0.85rem; color: var(--muted);">Simulate a solar inverter reporting generation data. Our AI will cross-reference this against real-world physics.</p>
-            
-            <label>Site Name</label>
-            <input type="text" id="siteName" value="Naivasha Solar Farm" placeholder="Enter site name">
-
-            <label>Reported Power (kW)</label>
-            <input type="number" id="powerOutput" value="1500" placeholder="e.g. 1500">
-
-            <label>Time of Day (24h)</label>
-            <input type="time" id="timeOfDay" value="02:00">
-
-            <label>Local Weather Condition</label>
-            <select id="weather">
-                <option value="Clear">Clear Sky</option>
-                <option value="Cloudy">Cloudy</option>
-                <option value="Heavy Storm">Heavy Storm</option>
-            </select>
-
-            <button onclick="runVerification()">RUN TELEMETRY VERIFICATION</button>
+        <div class="flex gap-6 text-sm mono text-gray-400">
+            <span class="text-white border-b-2 border-red-600 pb-1">Dashboard</span>
+            <span>Alerts</span>
+            <span>Integrity</span>
+            <span>Reports</span>
         </div>
+        <div class="mono text-xs text-gray-400 flex items-center gap-2">
+            SYS STATUS: <span class="neon-green font-bold">ONLINE</span>
+        </div>
+    </nav>
 
-        <!-- Output Panel -->
-        <div class="panel result-panel" id="resultPanel">
-            <h2>Verification Result</h2>
+    <div class="flex flex-1 overflow-hidden">
+        
+        <!-- Sidebar -->
+        <aside class="w-64 bg-[#0a0a0a] border-r border-gray-800 p-6 hidden md:block">
+            <div class="space-y-6">
+                <div>
+                    <div class="text-xs text-gray-500 mono mb-2">ACTIVE SITES</div>
+                    <div class="space-y-1 text-sm">
+                        <div class="px-3 py-2 bg-gray-900 border-l-2 border-red-600 text-white rounded-r cursor-pointer">Naivasha Solar</div>
+                        <div class="px-3 py-2 text-gray-400 hover:text-white cursor-pointer">Kibwezi Grid</div>
+                        <div class="px-3 py-2 text-gray-400 hover:text-white cursor-pointer">Thika C&I</div>
+                    </div>
+                </div>
+                <div class="pt-6 border-t border-gray-800">
+                    <div class="text-xs text-gray-500 mono mb-2">SYSTEM HEALTH</div>
+                    <div class="text-sm text-gray-300 flex justify-between mb-1"><span>API Latency</span> <span class="mono neon-green">12ms</span></div>
+                    <div class="text-sm text-gray-300 flex justify-between mb-1"><span>Physics Engine</span> <span class="mono neon-green">ACTIVE</span></div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 p-8 overflow-y-auto">
             
-            <div id="statusBox" class="status-box"></div>
-
-            <div style="margin-top: 20px;">
-                <div class="data-row"><span class="data-label">Target:</span> <span class="data-value" id="resSite"></span></div>
-                <div class="data-row"><span class="data-label">Reported Output:</span> <span class="data-value" id="resPower"></span></div>
-                <div class="data-row"><span class="data-label">Timestamp:</span> <span class="data-value" id="resTime"></span></div>
-                <div class="data-row"><span class="data-label">AI Analysis:</span> <span class="data-value" id="resExplain" style="color: var(--muted);"></span></div>
+            <!-- Header -->
+            <div class="mb-8">
+                <h2 class="text-2xl font-bold mb-1">Fleet Telemetry Overview</h2>
+                <p class="text-gray-400 text-sm">Live generation data cross-referenced with meteorological physics.</p>
             </div>
 
-            <div style="margin-top: 20px; padding: 15px; background: #000; border: 1px solid #333; border-radius: 6px;">
-                <div style="font-size: 0.7rem; color: var(--muted); margin-bottom: 5px; font-family: 'JetBrains Mono', monospace;">IMMUTABLE CRYPTOGRAPHIC PROOF (SHA-256)</div>
-                <div id="resHash" style="font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; color: var(--text); word-break: break-all;"></div>
+            <!-- KPI Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
+                <div class="bg-panel border border-gray-800 rounded-lg p-5">
+                    <div class="text-xs text-gray-500 mono mb-1">CAPACITY MONITORED</div>
+                    <div class="text-3xl font-bold">1.95 <span class="text-lg text-gray-500 font-normal">MW</span></div>
+                </div>
+                <div class="bg-panel border border-gray-800 rounded-lg p-5">
+                    <div class="text-xs text-gray-500 mono mb-1">TELEMETRY VERIFIED</div>
+                    <div class="text-3xl font-bold neon-green">100%</div>
+                </div>
+                <div class="bg-panel border border-gray-800 rounded-lg p-5">
+                    <div class="text-xs text-gray-500 mono mb-1">ACTIVE ALERTS</div>
+                    <div class="text-3xl font-bold" id="alertCount">0</div>
+                </div>
+                <div class="bg-panel border border-gray-800 rounded-lg p-5">
+                    <div class="text-xs text-gray-500 mono mb-1">MEAN TIME TO DETECT</div>
+                    <div class="text-3xl font-bold">&lt;15 <span class="text-lg text-gray-500 font-normal">mins</span></div>
+                </div>
             </div>
-        </div>
+
+            <!-- Chart & Verifier Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                
+                <!-- Chart Area -->
+                <div class="lg:col-span-2 bg-panel border border-gray-800 rounded-lg p-6">
+                    <h3 class="text-lg font-bold mb-4">Reported vs. Verified Generation</h3>
+                    <canvas id="energyChart" height="100"></canvas>
+                </div>
+
+                <!-- Verification Panel -->
+                <div class="bg-panel border border-gray-800 rounded-lg p-6 relative overflow-hidden" id="verifierPanel">
+                    <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-red-600 to-transparent"></div>
+                    <h3 class="text-lg font-bold mb-4">Live Telemetry Verifier</h3>
+                    <p class="text-xs text-gray-400 mb-4">Simulate a spoofed reading to test the AI physics engine.</p>
+                    
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-xs text-gray-500 mono mb-1">REPORTED POWER (kW)</label>
+                            <input type="number" id="powerOutput" value="1500" class="w-full bg-black border border-gray-700 rounded p-2 mono text-sm focus:border-red-600 outline-none text-white">
+                        </div>
+                        <div>
+                            <label class="block text-xs text-gray-500 mono mb-1">TIME OF DAY (24H)</label>
+                            <input type="time" id="timeOfDay" value="02:00" class="w-full bg-black border border-gray-700 rounded p-2 mono text-sm focus:border-red-600 outline-none text-white">
+                        </div>
+                        <div>
+                            <label class="block text-xs text-gray-500 mono mb-1">WEATHER CONDITION</label>
+                            <select id="weather" class="w-full bg-black border border-gray-700 rounded p-2 mono text-sm focus:border-red-600 outline-none text-white">
+                                <option value="Clear">Clear Sky</option>
+                                <option value="Cloudy">Cloudy</option>
+                                <option value="Heavy Storm">Heavy Storm</option>
+                            </select>
+                        </div>
+                        <button onclick="runVerification()" id="verifyBtn" class="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-3 rounded transition-colors text-sm mt-2">
+                            RUN VERIFICATION
+                        </button>
+                    </div>
+
+                    <!-- Result Output -->
+                    <div id="resultContainer" class="mt-6 hidden border-t border-gray-800 pt-4">
+                        <div id="statusBox" class="text-center p-3 rounded font-bold mono text-sm mb-4"></div>
+                        <div class="text-xs text-gray-400 mono mb-1">AI EXPLANATION:</div>
+                        <div id="resExplain" class="text-sm mb-4 leading-relaxed"></div>
+                        <div class="text-xs text-gray-400 mono mb-1">IMMUTABLE CRYPTOGRAPHIC HASH (SHA-256):</div>
+                        <div id="resHash" class="text-xs mono break-all text-gray-500 bg-black p-2 rounded border border-gray-800"></div>
+                    </div>
+                </div>
+            </div>
+        </main>
     </div>
 
     <script>
+        // Initialize Chart.js
+        const ctx = document.getElementById('energyChart').getContext('2d');
+        const energyChart = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: ['Naivasha', 'Kibwezi', 'Thika'],
+                datasets: [
+                    {
+                        label: 'Reported Output (kW)',
+                        data: [1500, 800, 600],
+                        backgroundColor: '#ff0033',
+                        borderRadius: 4
+                    },
+                    {
+                        label: 'Verified Output (kW)',
+                        data: [1500, 800, 600],
+                        backgroundColor: '#39ff14',
+                        borderRadius: 4
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: { labels: { color: '#888', font: { family: 'JetBrains Mono' } } }
+                },
+                scales: {
+                    y: { grid: { color: '#222' }, ticks: { color: '#888' } },
+                    x: { grid: { display: false }, ticks: { color: '#888' } }
+                }
+            }
+        });
+
         async function runVerification() {
-            const btn = document.querySelector('button');
-            const panel = document.getElementById('resultPanel');
+            const btn = document.getElementById('verifyBtn');
+            const container = document.getElementById('resultContainer');
             const statusBox = document.getElementById('statusBox');
             
             btn.innerText = "ANALYZING...";
             btn.disabled = true;
+            btn.classList.replace('bg-red-600', 'bg-gray-600');
 
             const payload = {
-                site_name: document.getElementById('siteName').value,
+                site_name: "Naivasha Solar Farm",
                 power_output: document.getElementById('powerOutput').value,
                 time_of_day: document.getElementById('timeOfDay').value,
                 weather: document.getElementById('weather').value
@@ -190,29 +199,35 @@
                 });
                 const data = await response.json();
 
-                panel.style.display = "block";
-
-                // Populate data
-                document.getElementById('resSite').innerText = data.site;
-                document.getElementById('resPower').innerText = data.power + " kW";
-                document.getElementById('resTime').innerText = data.timestamp;
+                container.classList.remove('hidden');
                 document.getElementById('resExplain').innerText = data.explanation;
                 document.getElementById('resHash').innerText = data.hash;
 
-                // Handle Status Styling
                 if (data.status === "FRAUD DETECTED" || data.status === "ERROR") {
-                    statusBox.className = "status-box status-fraud";
+                    statusBox.className = "text-center p-3 rounded font-bold mono text-sm mb-4 bg-red-900/30 border border-red-600 neon-red";
                     statusBox.innerText = "🚨 " + data.status;
+                    
+                    // Update chart to show discrepancy
+                    energyChart.data.datasets[1].data[0] = 0; // Verified is 0
+                    energyChart.update();
+                    document.getElementById('alertCount').innerText = "1";
+                    document.getElementById('alertCount').classList.add('neon-red');
                 } else {
-                    statusBox.className = "status-box status-verified";
+                    statusBox.className = "text-center p-3 rounded font-bold mono text-sm mb-4 bg-green-900/30 border border-green-600 neon-green";
                     statusBox.innerText = "✅ " + data.status;
+                    
+                    energyChart.data.datasets[1].data[0] = parseInt(payload.power_output);
+                    energyChart.update();
+                    document.getElementById('alertCount').innerText = "0";
+                    document.getElementById('alertCount').classList.remove('neon-red');
                 }
 
             } catch (error) {
                 alert("Failed to connect to Cencia API.");
             } finally {
-                btn.innerText = "RUN TELEMETRY VERIFICATION";
+                btn.innerText = "RUN VERIFICATION";
                 btn.disabled = false;
+                btn.classList.replace('bg-gray-600', 'bg-red-600');
             }
         }
     </script>
